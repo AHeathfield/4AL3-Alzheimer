@@ -1,0 +1,739 @@
+Classes found: ['0_NonDemented', '1_VeryMildDemented', '2_MildDemented', '3_ModerateDemented']
+Found 15 saved results; 225 combinations remain
+
+Preprocessing {'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)} ...
+Features: (7919, 38988)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[1/225] val_accuracy=0.7134 train_accuracy=0.9992 n_iter=206 fit=40.2s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:02:17.208413 est_remaining=8:32:14.684512
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[2/225] val_accuracy=0.7146 train_accuracy=0.9954 n_iter=131 fit=27.4s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:02:47.798870 est_remaining=5:11:49.574005
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[3/225] val_accuracy=0.7222 train_accuracy=0.9883 n_iter=69 fit=14.9s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:03:05.617022 est_remaining=3:48:55.659702
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[4/225] val_accuracy=0.7134 train_accuracy=0.9719 n_iter=41 fit=9.7s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:03:18.148150 est_remaining=3:02:27.685398
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[5/225] val_accuracy=0.7260 train_accuracy=0.9261 n_iter=51 fit=16.1s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:03:36.901811 est_remaining=2:39:03.679640
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[6/225] val_accuracy=0.7374 train_accuracy=0.9998 n_iter=152 fit=30.0s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:04:09.588123 est_remaining=2:31:49.966380
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[7/225] val_accuracy=0.7323 train_accuracy=0.9998 n_iter=102 fit=20.2s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:04:32.467348 est_remaining=2:21:25.411726
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[8/225] val_accuracy=0.7323 train_accuracy=0.9987 n_iter=55 fit=11.6s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:04:46.731318 est_remaining=2:09:37.587055
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[9/225] val_accuracy=0.7311 train_accuracy=0.9878 n_iter=42 fit=11.4s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:05:00.753188 est_remaining=2:00:18.076536
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[10/225] val_accuracy=0.7386 train_accuracy=0.9391 n_iter=71 fit=24.4s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:05:27.827327 est_remaining=1:57:28.287595
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[11/225] val_accuracy=0.7096 train_accuracy=0.9994 n_iter=212 fit=41.8s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:06:12.344143 est_remaining=2:00:43.786152
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[12/225] val_accuracy=0.7134 train_accuracy=0.9983 n_iter=131 fit=26.1s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:06:41.184250 est_remaining=1:58:41.020473
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[13/225] val_accuracy=0.7146 train_accuracy=0.9959 n_iter=54 fit=11.6s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:06:55.531629 est_remaining=1:52:56.361852
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[14/225] val_accuracy=0.7197 train_accuracy=0.9907 n_iter=42 fit=10.3s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:07:08.415075 est_remaining=1:47:36.827247
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[15/225] val_accuracy=0.7273 train_accuracy=0.9470 n_iter=62 fit=19.6s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:07:30.663666 est_remaining=1:45:09.291240
+
+Preprocessing {'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)} ...
+Features: (7919, 10800)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[16/225] val_accuracy=0.7109 train_accuracy=0.9661 n_iter=368 fit=21.8s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:08:34.961075 est_remaining=1:52:06.679003
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[17/225] val_accuracy=0.7235 train_accuracy=0.9384 n_iter=172 fit=10.8s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:08:46.362105 est_remaining=1:47:20.195216
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[18/225] val_accuracy=0.7235 train_accuracy=0.9084 n_iter=87 fit=5.8s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:08:52.758359 est_remaining=1:42:06.721209
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[19/225] val_accuracy=0.7121 train_accuracy=0.8766 n_iter=45 fit=3.2s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:08:56.622131 est_remaining=1:36:58.113620
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[20/225] val_accuracy=0.6780 train_accuracy=0.7894 n_iter=40 fit=4.0s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:09:01.226454 est_remaining=1:32:27.571215
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[21/225] val_accuracy=0.7399 train_accuracy=0.9814 n_iter=252 fit=14.9s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:09:16.719167 est_remaining=1:30:08.129148
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[22/225] val_accuracy=0.7500 train_accuracy=0.9714 n_iter=115 fit=6.8s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:09:24.200716 est_remaining=1:26:46.033861
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[23/225] val_accuracy=0.7374 train_accuracy=0.9555 n_iter=63 fit=4.0s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:09:28.820456 est_remaining=1:23:15.727448
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[24/225] val_accuracy=0.7348 train_accuracy=0.9217 n_iter=31 fit=2.8s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:09:32.201563 est_remaining=1:19:52.188132
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[25/225] val_accuracy=0.6995 train_accuracy=0.8287 n_iter=62 fit=6.7s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:09:39.479881 est_remaining=1:17:15.839000
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[26/225] val_accuracy=0.7033 train_accuracy=0.9700 n_iter=339 fit=20.2s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:10:00.305098 est_remaining=1:16:34.642942
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[27/225] val_accuracy=0.7071 train_accuracy=0.9533 n_iter=171 fit=10.7s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:10:11.636667 est_remaining=1:14:45.335580
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[28/225] val_accuracy=0.7184 train_accuracy=0.9395 n_iter=68 fit=4.6s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:10:16.814179 est_remaining=1:12:19.728366
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[29/225] val_accuracy=0.7222 train_accuracy=0.9159 n_iter=34 fit=2.5s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:10:19.938798 est_remaining=1:09:49.931200
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[30/225] val_accuracy=0.6995 train_accuracy=0.8379 n_iter=41 fit=4.0s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:10:24.589543 est_remaining=1:07:39.831945
+
+Preprocessing {'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)} ...
+Features: (7919, 21168)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[31/225] val_accuracy=0.7146 train_accuracy=0.9662 n_iter=329 fit=37.4s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:11:43.101594 est_remaining=1:13:20.055218
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[32/225] val_accuracy=0.7146 train_accuracy=0.9526 n_iter=174 fit=20.5s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:12:04.983021 est_remaining=1:12:52.553767
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[33/225] val_accuracy=0.7210 train_accuracy=0.9321 n_iter=94 fit=11.7s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:12:18.139793 est_remaining=1:11:34.631616
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[34/225] val_accuracy=0.7210 train_accuracy=0.9031 n_iter=45 fit=6.2s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:12:25.804034 est_remaining=1:09:49.663883
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[35/225] val_accuracy=0.7184 train_accuracy=0.8461 n_iter=51 fit=9.1s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:12:36.393884 est_remaining=1:08:26.138260
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[36/225] val_accuracy=0.7348 train_accuracy=0.9766 n_iter=339 fit=38.4s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:13:16.197269 est_remaining=1:09:40.035699
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[37/225] val_accuracy=0.7399 train_accuracy=0.9695 n_iter=161 fit=18.9s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:13:36.528236 est_remaining=1:09:08.846228
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[38/225] val_accuracy=0.7412 train_accuracy=0.9590 n_iter=68 fit=8.7s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:13:46.665564 est_remaining=1:07:48.064759
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[39/225] val_accuracy=0.7551 train_accuracy=0.9362 n_iter=42 fit=6.7s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:13:54.763920 est_remaining=1:06:21.181758
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[40/225] val_accuracy=0.7298 train_accuracy=0.8702 n_iter=54 fit=10.7s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:14:06.872503 est_remaining=1:05:16.785405
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[41/225] val_accuracy=0.7336 train_accuracy=0.9673 n_iter=330 fit=37.8s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:14:46.069216 est_remaining=1:06:16.505696
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[42/225] val_accuracy=0.7311 train_accuracy=0.9582 n_iter=151 fit=17.6s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:15:05.132958 est_remaining=1:05:43.793655
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[43/225] val_accuracy=0.7285 train_accuracy=0.9485 n_iter=79 fit=10.0s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:15:16.558970 est_remaining=1:04:39.389150
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[44/225] val_accuracy=0.7513 train_accuracy=0.9332 n_iter=34 fit=4.8s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:15:22.822466 est_remaining=1:03:16.156078
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[45/225] val_accuracy=0.7285 train_accuracy=0.8755 n_iter=45 fit=8.3s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:15:32.622360 est_remaining=1:02:10.489380
+
+Preprocessing {'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)} ...
+Features: (7919, 14400)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[46/225] val_accuracy=0.7197 train_accuracy=0.9883 n_iter=304 fit=23.0s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:16:52.210074 est_remaining=1:05:38.817493
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[47/225] val_accuracy=0.7273 train_accuracy=0.9744 n_iter=152 fit=12.0s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:05.065585 est_remaining=1:04:42.163268
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[48/225] val_accuracy=0.7210 train_accuracy=0.9542 n_iter=96 fit=8.1s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:13.996048 est_remaining=1:03:32.860368
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[49/225] val_accuracy=0.7197 train_accuracy=0.9198 n_iter=46 fit=4.3s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:19.106053 est_remaining=1:02:12.299296
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[50/225] val_accuracy=0.6957 train_accuracy=0.8333 n_iter=41 fit=5.2s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:25.151709 est_remaining=1:00:58.030950
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[51/225] val_accuracy=0.7184 train_accuracy=0.9932 n_iter=248 fit=18.6s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:44.600321 est_remaining=1:00:32.165784
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[52/225] val_accuracy=0.7311 train_accuracy=0.9886 n_iter=108 fit=8.4s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:53.764578 est_remaining=0:59:32.332187
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[53/225] val_accuracy=0.7260 train_accuracy=0.9758 n_iter=62 fit=5.1s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:17:59.656061 est_remaining=0:58:23.789468
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[54/225] val_accuracy=0.7424 train_accuracy=0.9466 n_iter=36 fit=4.0s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:18:04.445725 est_remaining=0:57:14.078088
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[55/225] val_accuracy=0.6970 train_accuracy=0.8622 n_iter=62 fit=8.6s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:18:13.816822 est_remaining=0:56:20.888430
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[56/225] val_accuracy=0.7222 train_accuracy=0.9888 n_iter=263 fit=20.1s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:18:34.674427 est_remaining=0:56:03.928100
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[57/225] val_accuracy=0.7361 train_accuracy=0.9812 n_iter=125 fit=9.9s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:18:45.379548 est_remaining=0:55:16.908168
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[58/225] val_accuracy=0.7348 train_accuracy=0.9733 n_iter=68 fit=5.8s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:18:52.009953 est_remaining=0:54:19.407971
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[59/225] val_accuracy=0.7399 train_accuracy=0.9478 n_iter=34 fit=3.2s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:18:56.051179 est_remaining=0:53:16.347430
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[60/225] val_accuracy=0.7146 train_accuracy=0.8837 n_iter=47 fit=6.0s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:19:02.875973 est_remaining=0:52:22.908945
+
+Preprocessing {'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)} ...
+Features: (7919, 29241)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[61/225] val_accuracy=0.7336 train_accuracy=0.9935 n_iter=243 fit=36.3s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:20:34.636441 est_remaining=0:55:19.350488
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[62/225] val_accuracy=0.7285 train_accuracy=0.9842 n_iter=123 fit=19.1s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:20:55.348364 est_remaining=0:55:00.351302
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[63/225] val_accuracy=0.7247 train_accuracy=0.9700 n_iter=77 fit=12.6s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:21:09.562276 est_remaining=0:54:24.588684
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[64/225] val_accuracy=0.7273 train_accuracy=0.9478 n_iter=45 fit=8.1s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:21:19.287717 est_remaining=0:53:38.208231
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[65/225] val_accuracy=0.7172 train_accuracy=0.8931 n_iter=51 fit=12.3s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:21:33.144906 est_remaining=0:53:03.125920
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[66/225] val_accuracy=0.7311 train_accuracy=0.9976 n_iter=223 fit=33.2s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:22:07.981624 est_remaining=0:53:19.228506
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[67/225] val_accuracy=0.7323 train_accuracy=0.9942 n_iter=95 fit=14.3s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:22:24.013834 est_remaining=0:52:49.465464
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[68/225] val_accuracy=0.7487 train_accuracy=0.9890 n_iter=64 fit=10.5s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:22:36.179992 est_remaining=0:52:11.180211
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[69/225] val_accuracy=0.7487 train_accuracy=0.9665 n_iter=42 fit=9.0s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:22:46.780710 est_remaining=0:51:30.112896
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[70/225] val_accuracy=0.7298 train_accuracy=0.9083 n_iter=65 fit=17.3s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:23:05.669594 est_remaining=0:51:08.268400
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[71/225] val_accuracy=0.7260 train_accuracy=0.9942 n_iter=248 fit=37.0s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:23:44.274819 est_remaining=0:51:29.272186
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[72/225] val_accuracy=0.7348 train_accuracy=0.9907 n_iter=123 fit=19.0s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:24:04.883302 est_remaining=0:51:10.377072
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[73/225] val_accuracy=0.7386 train_accuracy=0.9866 n_iter=71 fit=11.6s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:24:18.142511 est_remaining=0:50:36.132360
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[74/225] val_accuracy=0.7500 train_accuracy=0.9714 n_iter=39 fit=7.5s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:24:27.263286 est_remaining=0:49:54.010182
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[75/225] val_accuracy=0.7361 train_accuracy=0.9171 n_iter=55 fit=13.8s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:24:42.637357 est_remaining=0:49:25.274700
+
+Preprocessing {'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)} ...
+Features: (7919, 8100)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[76/225] val_accuracy=0.7172 train_accuracy=0.9424 n_iter=388 fit=17.9s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:25:43.481449 est_remaining=0:50:26.035934
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[77/225] val_accuracy=0.7134 train_accuracy=0.9114 n_iter=178 fit=8.6s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:25:52.533470 est_remaining=0:49:44.090256
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[78/225] val_accuracy=0.7071 train_accuracy=0.8805 n_iter=96 fit=4.9s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:25:57.894358 est_remaining=0:48:56.031735
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[79/225] val_accuracy=0.6995 train_accuracy=0.8391 n_iter=42 fit=2.3s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:00.670480 est_remaining=0:48:04.277158
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[80/225] val_accuracy=0.6616 train_accuracy=0.7449 n_iter=38 fit=2.9s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:04.078222 est_remaining=0:47:14.891810
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[81/225] val_accuracy=0.7273 train_accuracy=0.9567 n_iter=248 fit=11.2s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:15.755868 est_remaining=0:46:41.343744
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[82/225] val_accuracy=0.7412 train_accuracy=0.9460 n_iter=117 fit=5.5s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:21.707870 est_remaining=0:45:58.344160
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[83/225] val_accuracy=0.7374 train_accuracy=0.9274 n_iter=55 fit=2.8s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:24.949746 est_remaining=0:45:11.600760
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[84/225] val_accuracy=0.7437 train_accuracy=0.8878 n_iter=31 fit=2.2s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:27.625672 est_remaining=0:44:24.943146
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[85/225] val_accuracy=0.6944 train_accuracy=0.7964 n_iter=56 fit=4.6s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:32.753469 est_remaining=0:43:43.358640
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[86/225] val_accuracy=0.7058 train_accuracy=0.9441 n_iter=341 fit=16.0s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:49.255952 est_remaining=0:43:21.006781
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[87/225] val_accuracy=0.7210 train_accuracy=0.9296 n_iter=156 fit=7.5s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:26:57.262590 est_remaining=0:42:45.313050
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[88/225] val_accuracy=0.7260 train_accuracy=0.9154 n_iter=64 fit=3.4s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:27:01.104917 est_remaining=0:42:03.765639
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[89/225] val_accuracy=0.7172 train_accuracy=0.8870 n_iter=30 fit=1.9s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:27:03.497074 est_remaining=0:41:20.849440
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[90/225] val_accuracy=0.6768 train_accuracy=0.8069 n_iter=39 fit=3.0s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:27:06.962312 est_remaining=0:40:40.443465
+
+Preprocessing {'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)} ...
+Features: (7919, 15876)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[91/225] val_accuracy=0.7222 train_accuracy=0.9451 n_iter=374 fit=33.1s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:28:20.036331 est_remaining=0:41:43.350212
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[92/225] val_accuracy=0.7210 train_accuracy=0.9274 n_iter=162 fit=14.9s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:28:35.861365 est_remaining=0:41:20.538711
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[93/225] val_accuracy=0.7159 train_accuracy=0.8996 n_iter=100 fit=9.6s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:28:46.295902 est_remaining=0:40:50.226504
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[94/225] val_accuracy=0.7273 train_accuracy=0.8734 n_iter=45 fit=4.7s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:28:51.872783 est_remaining=0:40:13.567449
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[95/225] val_accuracy=0.7008 train_accuracy=0.8054 n_iter=41 fit=5.7s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:28:58.488681 est_remaining=0:39:38.984530
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[96/225] val_accuracy=0.7449 train_accuracy=0.9520 n_iter=323 fit=28.6s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:29:27.970124 est_remaining=0:39:35.709795
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[97/225] val_accuracy=0.7487 train_accuracy=0.9418 n_iter=134 fit=12.3s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:29:41.152349 est_remaining=0:39:10.386560
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[98/225] val_accuracy=0.7652 train_accuracy=0.9353 n_iter=74 fit=7.3s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:29:49.417211 est_remaining=0:38:38.938593
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[99/225] val_accuracy=0.7513 train_accuracy=0.9107 n_iter=35 fit=3.9s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:29:54.208189 est_remaining=0:38:03.537690
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[100/225] val_accuracy=0.7210 train_accuracy=0.8433 n_iter=51 fit=7.9s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:30:03.088013 est_remaining=0:37:33.860000
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[101/225] val_accuracy=0.7197 train_accuracy=0.9429 n_iter=398 fit=34.7s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:30:38.743296 est_remaining=0:37:37.466996
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[102/225] val_accuracy=0.7197 train_accuracy=0.9332 n_iter=147 fit=13.5s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:30:53.105615 est_remaining=0:37:14.627346
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[103/225] val_accuracy=0.7285 train_accuracy=0.9247 n_iter=68 fit=6.7s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:31:00.728281 est_remaining=0:36:43.969406
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[104/225] val_accuracy=0.7361 train_accuracy=0.9051 n_iter=39 fit=4.0s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:31:05.662484 est_remaining=0:36:10.626502
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[105/225] val_accuracy=0.7222 train_accuracy=0.8500 n_iter=55 fit=7.6s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (128, 128), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:31:14.179724 est_remaining=0:35:41.919720
+
+Preprocessing {'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)} ...
+Features: (7919, 30000)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[106/225] val_accuracy=0.7159 train_accuracy=0.9994 n_iter=204 fit=30.8s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:33:07.252737 est_remaining=0:37:10.972373
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[107/225] val_accuracy=0.7159 train_accuracy=0.9987 n_iter=112 fit=17.5s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:33:26.379159 est_remaining=0:36:52.642426
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[108/225] val_accuracy=0.7210 train_accuracy=0.9943 n_iter=68 fit=11.3s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:33:39.349752 est_remaining=0:36:27.628911
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[109/225] val_accuracy=0.7033 train_accuracy=0.9804 n_iter=50 fit=9.1s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:33:50.133268 est_remaining=0:36:00.508816
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[110/225] val_accuracy=0.7260 train_accuracy=0.9388 n_iter=41 fit=10.4s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:34:02.204340 est_remaining=0:35:35.031810
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[111/225] val_accuracy=0.7260 train_accuracy=1.0000 n_iter=126 fit=18.9s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:34:22.833107 est_remaining=0:35:18.585348
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[112/225] val_accuracy=0.7323 train_accuracy=1.0000 n_iter=81 fit=12.3s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:34:36.835902 est_remaining=0:34:55.379114
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[113/225] val_accuracy=0.7348 train_accuracy=0.9998 n_iter=53 fit=8.3s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:34:46.811287 est_remaining=0:34:28.343984
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[114/225] val_accuracy=0.7500 train_accuracy=0.9946 n_iter=38 fit=7.8s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:34:56.290750 est_remaining=0:34:01.125165
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[115/225] val_accuracy=0.7449 train_accuracy=0.9487 n_iter=64 fit=17.8s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:35:15.761828 est_remaining=0:33:43.772190
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[116/225] val_accuracy=0.7083 train_accuracy=0.9998 n_iter=195 fit=29.7s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:35:47.232408 est_remaining=0:33:37.658016
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[117/225] val_accuracy=0.7109 train_accuracy=0.9995 n_iter=115 fit=17.8s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:36:06.803102 est_remaining=0:33:20.125980
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[118/225] val_accuracy=0.7159 train_accuracy=0.9976 n_iter=49 fit=8.1s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:36:16.640356 est_remaining=0:32:53.733235
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[119/225] val_accuracy=0.7273 train_accuracy=0.9959 n_iter=41 fit=7.6s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:36:25.978595 est_remaining=0:32:27.174208
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[120/225] val_accuracy=0.7449 train_accuracy=0.9528 n_iter=51 fit=12.8s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:36:40.446310 est_remaining=0:32:05.390565
+
+Preprocessing {'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)} ...
+Features: (7919, 62208)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[121/225] val_accuracy=0.7311 train_accuracy=1.0000 n_iter=121 fit=36.4s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:38:37.637002 est_remaining=0:33:12.018600
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[122/225] val_accuracy=0.7298 train_accuracy=1.0000 n_iter=112 fit=34.6s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:39:16.265681 est_remaining=0:33:09.306259
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[123/225] val_accuracy=0.7311 train_accuracy=0.9995 n_iter=66 fit=21.1s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:39:41.038748 est_remaining=0:32:54.519978
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[124/225] val_accuracy=0.7399 train_accuracy=0.9965 n_iter=41 fit=14.5s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:39:59.106016 est_remaining=0:32:34.110529
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[125/225] val_accuracy=0.7386 train_accuracy=0.9758 n_iter=61 fit=28.7s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:40:31.404700 est_remaining=0:32:25.123800
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[126/225] val_accuracy=0.7386 train_accuracy=1.0000 n_iter=125 fit=37.6s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:41:12.632822 est_remaining=0:32:22.782930
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[127/225] val_accuracy=0.7475 train_accuracy=1.0000 n_iter=79 fit=24.1s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:41:40.410290 est_remaining=0:32:09.450460
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[128/225] val_accuracy=0.7601 train_accuracy=1.0000 n_iter=53 fit=16.6s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:42:00.584889 est_remaining=0:31:50.130693
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[129/225] val_accuracy=0.7399 train_accuracy=0.9998 n_iter=43 fit=16.5s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:42:20.676401 est_remaining=0:31:30.735936
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[130/225] val_accuracy=0.7576 train_accuracy=0.9790 n_iter=86 fit=44.8s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:43:09.056769 est_remaining=0:31:32.002995
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[131/225] val_accuracy=0.7235 train_accuracy=1.0000 n_iter=122 fit=37.0s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:43:49.763131 est_remaining=0:31:27.005632
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[132/225] val_accuracy=0.7323 train_accuracy=1.0000 n_iter=75 fit=23.2s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:44:16.499965 est_remaining=0:31:11.625000
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[133/225] val_accuracy=0.7386 train_accuracy=1.0000 n_iter=64 fit=20.0s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:44:40.171889 est_remaining=0:30:53.953456
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[134/225] val_accuracy=0.7513 train_accuracy=0.9998 n_iter=41 fit=14.7s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:44:58.433372 est_remaining=0:30:32.518142
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[135/225] val_accuracy=0.7563 train_accuracy=0.9828 n_iter=63 fit=30.4s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=0:45:32.560374 est_remaining=0:30:21.706920
+
+Preprocessing {'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)} ...
+Features: (7919, 17328)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[136/225] val_accuracy=0.6869 train_accuracy=0.9886 n_iter=302 fit=27.6s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:46:58.989100 est_remaining=0:30:44.779629
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[137/225] val_accuracy=0.6957 train_accuracy=0.9736 n_iter=161 fit=15.3s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:47:15.330069 est_remaining=0:30:21.233920
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[138/225] val_accuracy=0.6995 train_accuracy=0.9536 n_iter=77 fit=7.9s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:47:24.218677 est_remaining=0:29:53.094360
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[139/225] val_accuracy=0.7083 train_accuracy=0.9274 n_iter=45 fit=5.0s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:47:30.265416 est_remaining=0:29:23.473602
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[140/225] val_accuracy=0.6970 train_accuracy=0.8620 n_iter=41 fit=6.3s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:47:37.630183 est_remaining=0:28:54.989740
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[141/225] val_accuracy=0.7260 train_accuracy=0.9961 n_iter=203 fit=18.2s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:47:56.857687 est_remaining=0:28:33.872664
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[142/225] val_accuracy=0.7222 train_accuracy=0.9932 n_iter=108 fit=9.9s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:48:07.681396 est_remaining=0:28:07.870072
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[143/225] val_accuracy=0.7184 train_accuracy=0.9850 n_iter=56 fit=5.5s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:48:14.190453 est_remaining=0:27:39.605708
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[144/225] val_accuracy=0.7412 train_accuracy=0.9609 n_iter=35 fit=4.7s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:48:19.932072 est_remaining=0:27:11.211777
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[145/225] val_accuracy=0.7260 train_accuracy=0.8821 n_iter=66 fit=11.0s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:48:31.959282 est_remaining=0:26:46.598240
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[146/225] val_accuracy=0.6995 train_accuracy=0.9919 n_iter=263 fit=23.8s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:48:56.824103 est_remaining=0:26:29.103486
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[147/225] val_accuracy=0.7096 train_accuracy=0.9864 n_iter=127 fit=12.0s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:49:09.882722 est_remaining=0:26:05.243862
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[148/225] val_accuracy=0.7260 train_accuracy=0.9814 n_iter=68 fit=6.9s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:49:17.856168 est_remaining=0:25:38.884655
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[149/225] val_accuracy=0.7412 train_accuracy=0.9627 n_iter=34 fit=3.9s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:49:22.805982 est_remaining=0:25:11.229904
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[150/225] val_accuracy=0.7449 train_accuracy=0.8983 n_iter=41 fit=6.4s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=0:49:30.234383 est_remaining=0:24:45.117225
+
+Preprocessing {'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)} ...
+Features: (7919, 34992)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[151/225] val_accuracy=0.7045 train_accuracy=0.9959 n_iter=279 fit=49.1s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:51:16.703981 est_remaining=0:25:07.788702
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[152/225] val_accuracy=0.7083 train_accuracy=0.9891 n_iter=115 fit=21.3s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:51:40.125603 est_remaining=0:24:48.876099
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[153/225] val_accuracy=0.7159 train_accuracy=0.9779 n_iter=80 fit=15.4s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:51:57.708624 est_remaining=0:24:27.157032
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[154/225] val_accuracy=0.7197 train_accuracy=0.9596 n_iter=41 fit=8.8s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:52:08.672043 est_remaining=0:24:02.439692
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[155/225] val_accuracy=0.7235 train_accuracy=0.9154 n_iter=51 fit=14.6s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:52:25.340719 est_remaining=0:23:40.476470
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[156/225] val_accuracy=0.7361 train_accuracy=0.9991 n_iter=189 fit=33.2s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:53:00.696469 est_remaining=0:23:26.846520
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[157/225] val_accuracy=0.7462 train_accuracy=0.9978 n_iter=92 fit=16.7s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:53:19.522422 est_remaining=0:23:05.780432
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[158/225] val_accuracy=0.7462 train_accuracy=0.9938 n_iter=57 fit=11.2s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:53:32.871481 est_remaining=0:22:42.420210
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[159/225] val_accuracy=0.7487 train_accuracy=0.9770 n_iter=42 fit=10.5s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:53:45.617462 est_remaining=0:22:18.935532
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[160/225] val_accuracy=0.7323 train_accuracy=0.9239 n_iter=74 fit=23.2s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:54:10.943317 est_remaining=0:22:00.695740
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[161/225] val_accuracy=0.7058 train_accuracy=0.9972 n_iter=215 fit=38.1s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:54:51.122210 est_remaining=0:21:48.272192
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[162/225] val_accuracy=0.7109 train_accuracy=0.9937 n_iter=122 fit=22.3s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:55:15.486815 est_remaining=0:21:29.355984
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[163/225] val_accuracy=0.7172 train_accuracy=0.9907 n_iter=71 fit=13.6s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:55:31.205770 est_remaining=0:21:07.084390
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[164/225] val_accuracy=0.7361 train_accuracy=0.9787 n_iter=41 fit=9.3s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:55:42.627357 est_remaining=0:20:43.294314
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[165/225] val_accuracy=0.7500 train_accuracy=0.9351 n_iter=47 fit=13.7s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 12, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=0:55:58.411040 est_remaining=0:20:21.240360
+
+Preprocessing {'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)} ...
+Features: (7919, 22500)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[166/225] val_accuracy=0.7146 train_accuracy=0.9981 n_iter=261 fit=30.1s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:57:47.824314 est_remaining=0:20:32.539972
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[167/225] val_accuracy=0.7172 train_accuracy=0.9935 n_iter=143 fit=17.0s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:58:06.111144 est_remaining=0:20:10.745186
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[168/225] val_accuracy=0.7273 train_accuracy=0.9790 n_iter=86 fit=11.0s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:58:18.354403 est_remaining=0:19:46.941666
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[169/225] val_accuracy=0.7222 train_accuracy=0.9567 n_iter=44 fit=6.3s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:58:25.889733 est_remaining=0:19:21.714960
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[170/225] val_accuracy=0.7134 train_accuracy=0.8982 n_iter=50 fit=9.6s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:58:36.771189 est_remaining=0:18:57.778895
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[171/225] val_accuracy=0.7348 train_accuracy=0.9998 n_iter=206 fit=22.8s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:59:00.906331 est_remaining=0:18:38.180970
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[172/225] val_accuracy=0.7399 train_accuracy=0.9995 n_iter=88 fit=10.4s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:59:12.493184 est_remaining=0:18:14.663590
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[173/225] val_accuracy=0.7424 train_accuracy=0.9978 n_iter=57 fit=7.2s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:59:20.918777 est_remaining=0:17:50.333992
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[174/225] val_accuracy=0.7576 train_accuracy=0.9825 n_iter=40 fit=6.6s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:59:28.726863 est_remaining=0:17:26.006124
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[175/225] val_accuracy=0.7487 train_accuracy=0.9144 n_iter=64 fit=13.4s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=0:59:43.474846 est_remaining=0:17:03.849950
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[176/225] val_accuracy=0.7083 train_accuracy=0.9975 n_iter=265 fit=30.5s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=1:00:15.252096 est_remaining=0:16:46.519045
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[177/225] val_accuracy=0.7172 train_accuracy=0.9946 n_iter=122 fit=14.6s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=1:00:31.108130 est_remaining=0:16:24.707280
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[178/225] val_accuracy=0.7361 train_accuracy=0.9938 n_iter=62 fit=7.9s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=1:00:40.185907 est_remaining=0:16:01.172701
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[179/225] val_accuracy=0.7399 train_accuracy=0.9833 n_iter=38 fit=5.6s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=1:00:46.987846 est_remaining=0:15:37.214764
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[180/225] val_accuracy=0.7298 train_accuracy=0.9203 n_iter=49 fit=9.5s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (2, 2)}
+time_elapsed=1:00:57.736152 est_remaining=0:15:14.434020
+
+Preprocessing {'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)} ...
+Features: (7919, 46656)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[181/225] val_accuracy=0.7247 train_accuracy=1.0000 n_iter=168 fit=38.2s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:02:53.397903 est_remaining=0:15:17.290088
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[182/225] val_accuracy=0.7273 train_accuracy=0.9994 n_iter=93 fit=22.1s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:03:18.072654 est_remaining=0:14:57.346833
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[183/225] val_accuracy=0.7273 train_accuracy=0.9961 n_iter=76 fit=18.8s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:03:39.462949 est_remaining=0:14:36.598044
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[184/225] val_accuracy=0.7374 train_accuracy=0.9890 n_iter=48 fit=13.1s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:03:55.067481 est_remaining=0:14:14.553078
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[185/225] val_accuracy=0.7336 train_accuracy=0.9500 n_iter=63 fit=23.0s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:04:20.648804 est_remaining=0:13:54.734880
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[186/225] val_accuracy=0.7273 train_accuracy=1.0000 n_iter=136 fit=31.2s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:04:54.401557 est_remaining=0:13:36.568077
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[187/225] val_accuracy=0.7475 train_accuracy=1.0000 n_iter=83 fit=19.3s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:05:16.234808 est_remaining=0:13:15.812416
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[188/225] val_accuracy=0.7563 train_accuracy=0.9998 n_iter=55 fit=13.2s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:05:32.014816 est_remaining=0:12:53.853964
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[189/225] val_accuracy=0.7525 train_accuracy=0.9959 n_iter=40 fit=11.4s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:05:45.991594 est_remaining=0:12:31.617432
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[190/225] val_accuracy=0.7563 train_accuracy=0.9580 n_iter=64 fit=25.9s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:06:14.478684 est_remaining=0:12:12.140815
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[191/225] val_accuracy=0.7361 train_accuracy=1.0000 n_iter=173 fit=39.5s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:06:56.498644 est_remaining=0:11:54.978826
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[192/225] val_accuracy=0.7336 train_accuracy=1.0000 n_iter=101 fit=23.5s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:07:22.500734 est_remaining=0:11:34.804803
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[193/225] val_accuracy=0.7437 train_accuracy=0.9994 n_iter=49 fit=12.0s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:07:37.032340 est_remaining=0:11:12.668576
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[194/225] val_accuracy=0.7386 train_accuracy=0.9975 n_iter=37 fit=10.5s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:07:50.065855 est_remaining=0:10:50.371351
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[195/225] val_accuracy=0.7525 train_accuracy=0.9640 n_iter=64 fit=24.0s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (6, 6), 'cells_per_block': (3, 3)}
+time_elapsed=1:08:16.630801 est_remaining=0:10:30.250890
+
+Preprocessing {'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)} ...
+Features: (7919, 12996)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[196/225] val_accuracy=0.7071 train_accuracy=0.9736 n_iter=337 fit=23.6s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:09:37.665865 est_remaining=0:10:18.124038
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[197/225] val_accuracy=0.7134 train_accuracy=0.9534 n_iter=153 fit=11.2s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:09:49.610778 est_remaining=0:09:55.477680
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[198/225] val_accuracy=0.7146 train_accuracy=0.9316 n_iter=89 fit=7.0s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:09:57.290567 est_remaining=0:09:32.357799
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[199/225] val_accuracy=0.7134 train_accuracy=0.8946 n_iter=42 fit=3.6s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:01.593489 est_remaining=0:09:08.951910
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[200/225] val_accuracy=0.6843 train_accuracy=0.8186 n_iter=40 fit=4.8s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:07.056065 est_remaining=0:08:45.882000
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[201/225] val_accuracy=0.7210 train_accuracy=0.9848 n_iter=279 fit=19.4s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:27.106668 est_remaining=0:08:24.729144
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[202/225] val_accuracy=0.7210 train_accuracy=0.9757 n_iter=118 fit=8.7s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:36.465222 est_remaining=0:08:02.369800
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[203/225] val_accuracy=0.7285 train_accuracy=0.9612 n_iter=55 fit=4.2s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:41.364985 est_remaining=0:07:39.655328
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[204/225] val_accuracy=0.7424 train_accuracy=0.9304 n_iter=31 fit=3.2s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:45.236810 est_remaining=0:07:17.009664
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[205/225] val_accuracy=0.7260 train_accuracy=0.8470 n_iter=54 fit=6.8s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:10:52.795809 est_remaining=0:06:54.906900
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[206/225] val_accuracy=0.7121 train_accuracy=0.9777 n_iter=319 fit=22.4s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:11:15.869149 est_remaining=0:06:34.376274
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[207/225] val_accuracy=0.7121 train_accuracy=0.9684 n_iter=153 fit=11.2s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:11:27.696147 est_remaining=0:06:12.843144
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[208/225] val_accuracy=0.7386 train_accuracy=0.9591 n_iter=67 fit=5.3s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:11:33.705649 est_remaining=0:05:50.927872
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[209/225] val_accuracy=0.7601 train_accuracy=0.9324 n_iter=30 fit=3.0s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:11:37.339638 est_remaining=0:05:28.982944
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[210/225] val_accuracy=0.7437 train_accuracy=0.8652 n_iter=41 fit=4.9s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (2, 2)}
+time_elapsed=1:11:42.943069 est_remaining=0:05:07.353075
+
+Preprocessing {'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)} ...
+Features: (7919, 26244)
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[211/225] val_accuracy=0.7184 train_accuracy=0.9831 n_iter=302 fit=41.2s parameters={'seed': 42, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:13:19.493645 est_remaining=0:04:51.909534
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[212/225] val_accuracy=0.7273 train_accuracy=0.9711 n_iter=114 fit=16.3s parameters={'seed': 42, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:13:37.273546 est_remaining=0:04:30.870548
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[213/225] val_accuracy=0.7235 train_accuracy=0.9575 n_iter=66 fit=9.9s parameters={'seed': 42, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:13:48.604750 est_remaining=0:04:09.498864
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[214/225] val_accuracy=0.7336 train_accuracy=0.9334 n_iter=54 fit=8.9s parameters={'seed': 42, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:13:58.906376 est_remaining=0:03:48.168083
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[215/225] val_accuracy=0.7146 train_accuracy=0.8824 n_iter=51 fit=11.2s parameters={'seed': 42, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:14:11.596978 est_remaining=0:03:27.051020
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[216/225] val_accuracy=0.7298 train_accuracy=0.9904 n_iter=204 fit=27.9s parameters={'seed': 999, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:14:40.989438 est_remaining=0:03:06.707889
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[217/225] val_accuracy=0.7323 train_accuracy=0.9848 n_iter=109 fit=15.3s parameters={'seed': 999, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:14:57.708355 est_remaining=0:02:45.814136
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[218/225] val_accuracy=0.7437 train_accuracy=0.9766 n_iter=63 fit=9.6s parameters={'seed': 999, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:15:08.735952 est_remaining=0:02:24.775925
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[219/225] val_accuracy=0.7588 train_accuracy=0.9525 n_iter=42 fit=8.0s parameters={'seed': 999, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:15:18.178248 est_remaining=0:02:03.785706
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[220/225] val_accuracy=0.7361 train_accuracy=0.8930 n_iter=64 fit=15.4s parameters={'seed': 999, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:15:35.001812 est_remaining=0:01:43.068225
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[221/225] val_accuracy=0.7222 train_accuracy=0.9864 n_iter=257 fit=35.1s parameters={'seed': 100, 'alpha': 0.03, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:16:11.588633 est_remaining=0:01:22.743684
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[222/225] val_accuracy=0.7323 train_accuracy=0.9796 n_iter=125 fit=17.7s parameters={'seed': 100, 'alpha': 0.1, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:16:30.754591 est_remaining=0:01:02.037225
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[223/225] val_accuracy=0.7449 train_accuracy=0.9755 n_iter=57 fit=8.7s parameters={'seed': 100, 'alpha': 0.3, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:16:40.825885 est_remaining=0:00:41.263012
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[224/225] val_accuracy=0.7551 train_accuracy=0.9596 n_iter=37 fit=6.6s parameters={'seed': 100, 'alpha': 1.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:16:48.865020 est_remaining=0:00:20.575290
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+[225/225] val_accuracy=0.7525 train_accuracy=0.9023 n_iter=52 fit=11.6s parameters={'seed': 100, 'alpha': 3.0, 'max_iter': 1000, 'tol': 0.001, 'img_size': (160, 160), 'orientations': 9, 'pixels_per_cell': (8, 8), 'cells_per_block': (3, 3)}
+time_elapsed=1:17:01.896558 est_remaining=0:00:00
+
+Tuning completed in 1:17:01.896558.
+Saved checkpoint to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+
+Saved sorted results to C:\Users\aidan\Projects\4AL3-Alzheimer\py\..\output\tuning_results.csv
+
+Best configurations (mean validation accuracy over seeds):
+config_id=14bb7d73, val_mean=0.7508, val_std=0.0086, train_mean=0.9792, runs=3, alpha=3.0, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=12, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=3235da54, val_mean=0.7492, val_std=0.0111, train_mean=0.9485, runs=3, alpha=1.0, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=9, pixels_per_cell=(8, 8), cells_per_block=(3, 3)
+config_id=2b709f11, val_mean=0.7475, val_std=0.0099, train_mean=0.9573, runs=3, alpha=3.0, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=9, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=6170d613, val_mean=0.7437, val_std=0.0054, train_mean=0.9987, runs=3, alpha=1.0, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=12, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=bb100922, val_mean=0.7433, val_std=0.0123, train_mean=0.9998, runs=3, alpha=0.3, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=12, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=e622a336, val_mean=0.7428, val_std=0.0069, train_mean=0.9941, runs=3, alpha=1.0, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=9, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=d27e7389, val_mean=0.7424, val_std=0.0119, train_mean=0.9984, runs=3, alpha=0.3, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=9, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=f9fbab94, val_mean=0.7424, val_std=0.0153, train_mean=0.9242, runs=3, alpha=1.0, max_iter=1000, tol=0.001, img_size=(128, 128), orientations=12, pixels_per_cell=(8, 8), cells_per_block=(3, 3)
+config_id=54f5fd6c, val_mean=0.7420, val_std=0.0104, train_mean=0.9619, runs=3, alpha=1.0, max_iter=1000, tol=0.001, img_size=(128, 128), orientations=9, pixels_per_cell=(6, 6), cells_per_block=(3, 3)
+config_id=975feb4d, val_mean=0.7399, val_std=0.0144, train_mean=0.9742, runs=3, alpha=1.0, max_iter=1000, tol=0.001, img_size=(160, 160), orientations=9, pixels_per_cell=(6, 6), cells_per_block=(2, 2)
