@@ -45,7 +45,7 @@ TEST_SEED = 42
 PARAM_GRID = {
     # hyperparameters
     "seed": [42, 999, 100],
-    "alpha": [0.03, 0.1, 0.3, 1.0, 3.0],
+    "alpha": [0.03, 0.1, 0.3, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0],
     "max_iter": [1000],
     "tol": [1e-3],
     # preprocessing parameters
