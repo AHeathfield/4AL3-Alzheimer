@@ -21,8 +21,8 @@ FEATURES_FILE = os.path.join(BASE_DIR, "..", "output", "features.npz")
 OUTPUT_DIR = os.path.join(BASE_DIR, "..", "output")
 
 # set these to the best configuration from tuning_results.csv
-SEED = 42   # hard-coded seed for reproducible result (train/val split + SGD); test set is fixed regardless
-ALPHA = 0.1   # regularization strength for SGDClassifier
+SEED = 100    # hard-coded seed for reproducible result (train/val split + SGD); test set is fixed regardless
+ALPHA = 2.0   # regularization strength for SGDClassifier
 MAX_ITER = 1000   # max num iterations for SGDClassifier
 TOL = 0.001   # stopping criterion for SGDClassifier
 
