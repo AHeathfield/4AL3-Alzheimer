@@ -32,7 +32,7 @@ Our task is to train a model that takes an MRI brain scan as input and predicts 
 
 The task is challenging for two reasons. First, it is an image recognition problem, an area where our team has limited experience. Second, the classes overlap: the subtle differences between very mild AD and normal aging, or between AD and other brain disorders, are hard to separate even for experts. This difficulty is also what makes the task informative, since studying which stages a model confuses shows where such models struggle and where they could be improved.
 
-\section{Related Work}
+\subsection{Related Work}
 
 Our approach is based on \citet{vengala2024}, who classified the same four AD stages using OASIS MRI scans \citep{marcus2007}. They extracted Histogram of Oriented Gradients (HOG) features from grayscale, scaled images and trained a linear support vector machine (SVM) with stochastic gradient descent (SGD) on 75\% of the data, reaching 74.21\% accuracy. This is our teams reference point to match as close as possible or to beat.
 
