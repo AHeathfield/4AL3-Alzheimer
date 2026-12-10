@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+
+% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
+% Change to "preprint" to generate a non-anonymous version with page numbers.
+\usepackage[]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+
+% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+
+% Helper for highlighting things you still need to fill in (search for TODO before submitting)
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Group 100 Progress Report:\\Alzheimer's Disease Detection and Severity Prediction from MRI Scans}
+
+\author{Harrison Johns, Aidan Heathfield, Owen Johnson \\
+  \texttt{\{johnsh32,heathfia,johnso9\}@mcmaster.ca} }
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+
+Alzheimer's Disease (AD) is the most common neurodegenerative disease in the world, accounting for an estimated 60--70\% of dementia cases \citep{who_dementia}. Detecting AD early can allow people to take action to prevent it. This is a big motivation to create a model that can flag AD from brain imaging.
+
+Our task is to train a model that takes an MRI brain scan as input and predicts both whether AD is present and how severe it is. Each scan is assigned exactly one of four classes: Non-Demented, Very Mild Demented, Mild Demented, or Moderate Demented (single-label, multi-class classification).
+
+The task is challenging for two reasons. First, it is an image recognition problem, an area where our team has limited experience. Second, the classes overlap: the subtle differences between very mild AD and normal aging, or between AD and other brain disorders, are hard to separate even for experts. This difficulty is also what makes the task informative, since studying which stages a model confuses shows where such models struggle and where they could be improved.
+
+\section{Related Work}
+
+Our approach is based on \citet{vengala2024}, who classified the same four AD stages using OASIS MRI scans \citep{marcus2007}. They extracted Histogram of Oriented Gradients (HOG) features from grayscale, scaled images and trained a linear support vector machine (SVM) with stochastic gradient descent (SGD) on 75\% of the data, reaching 74.21\% accuracy. This is our teams reference point to match as close as possible or to beat.
+
+Another method from \citet{mmadumbu2025} evaluated structured-data and MRI-based models separately on the NACC and ADNI datasets. Their hybrid LSTM--feed-forward network achieved 99.82\% accuracy on structured (tabular) data, but this uses clinical records rather than raw images, so it is not comparable to our model.
+
+Other brain scan related problems may also prove useful. \citet{bcmcnn2023} uses a 3D enhanced CNN (BCM-CNN) for brain tumor classification, with hyperparameters tuned by a grey wolf optimizer, and compare it against several classical techniques including SVMs. Their results suggest that deep models can outperform classical classifiers on brain MRI, which is a possible direction if time permits.
+
+Our data come from the Enhanced Alzheimer's Brain Scan Dataset \citep{masud2024}, a balanced four-class dataset derived from OASIS.
+
+\section{Dataset}
+
+We use the \textit{Enhanced Alzheimer's Brain Scan Dataset: Normal and Synthesized} \citep{masud2024}, a public dataset compiled by Akmol Masud Ayon. Through correspondence with the author, we confirmed that the scans were sourced from the Open Access Series of Imaging Studies (OASIS) repository \citep{marcus2007}.
+
+The dataset has two parts: 8000 original MRI scans (the 'normal' dataset) and 8000 corresponding "enhanced'' images produced with a pseudo-RGB transformation (the 'synthesized' dataset). The author told us their enhancements did not prove as effective as hypothesizied, so we use only the original, unmodified scans. Each of the four classes (Non-Demented, Very Mild Demented, Mild Demented, Moderate Demented) has 2000 images, so the classes are perfectly balanced in size.
+
+\subsection{Preprocessing}
+
+The layout of the datset already has the images sorted by class, so each class has a subdirectly filled with all its images. This makes it easy to assign labels to the dataset in the preprocessing stage (based on their directory). In the \textit{preprocess.py} script, we assign labels to all the images, then convert them to grayscale, resize them to 128x128, extract Histrogram of Oriented Gradients (HOG) features, and save X, y, and classnames to a .npz (zipped NumPy) file. The feature matrix X is created from the HOG features of each image (X.shape=(8000,8100)), and the label vector y is has the corresponding label of each image, being 0, 1, 2, or 3, the index corresponding the the classnames array (thus y.shape=(8000)). To start, we decided on a 80\%/20\% training/testing split, with a hard-coded seed=42 for reproducibility of results.
+
+We decided to grayscale the images in order to optimize compute. Since we're dealing with MRI images, which show structural features and anomalies, colour values do not add significant value. Thus, by ignoring the colour channels (converting to grayscale), we handle smaller image files and less complexity, improving computation time. We decided to resize the images to 128x128 in order to have a standardized fixed size between all the data, which is important for feature analysis. The original data varies in exact dimensions, but lives around the 200x200 range, so little data is lost in resizing to 128x128. Through hyperparameter and preprocessing parameter tuning, we found that 128x128 provided better results on average than (96x96).
+
+Since MRI images are complex and focus show the structural features of the brain, we compute HOG descriptors as our features. HOG describes an image by analyzing the distribution of edge directions, or gradient orientations, in localized portions of the image. In this, HOG captures structural information, such as shapes, which makes it perfect for MRI images, and specifically describing differences in structure in regions of the brain. As for the HOG parameters, we're using orientation=9, pixels\_per\_cell=(8,8), cells\_per\_block=(2,2). Through preprocessing and hyperparameter tuning, we found that for pixels\_per\_cell, (8,8) performed better than (16,16) very reliably. We have not yet tuned the other HOG parameters.
+
+\subsection{Data Exploration}
+
+To understand how visually separable the four classes are, we can inspect a sample of scans from each class (Figure~\ref{fig:samples}). The \textit{Moderate Demented} class is the most visually distinct, as it shows the furthest progression of AD, with visibly reduced brain area/volume. As expected, our current model performs best on this class, consistent with it being the easiest class to separate.
+
+At the opposite end, the \textit{Non-Demented} and \textit{Very Mild Demented} classes are very similar, due to early AD progression being hard to distinguish from other neurodegenerative diseasese and the normal effects of aging. Thus, these two classes are the most confused with each other in our confusion matrix (Section~\ref{sec:results}).
+
+It is important to consider that the samples are all slices of MRI scans, so do not show the exact same "layer" of the brain, meaning different parts of structures may be shown. However, the progression of AD can still be evaluated from any of the samples.
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/samples.png}
+	\caption{MRI scans from each class (Non-Demented, Very Mild Demented, Mild Demented, Moderate Demented). Note the degredation of the brain as severity increases.}
+	\label{fig:samples}
+\end{figure}
+
+\section{Features}
+
+As mentioned in Section~3.1, we extract HOG features from each image using scikit-image's \texttt{hog} with 9 orientations, 8x8 pixels per cell and 2x2 cells per block on 128x128 images. Because we find that using pixelspercell (8,8) is better than (16,16) we extract a total of 8100 features rather than 1764 features. We use feature engineering since our process converts images to grayscale, resizes them, and then uses HOG to turn the pixel data of the adjusted image to 8100 features describing edge directions. Knowing the edge directions is important because AD shows up as changes in the brain structure such as shrinking tissues and the edge directions are a way to describe the structure. The model does not use feature selection since it uses all 8100 features. It is also not learning embeddings because the features do not change during learning since it extracts features through HOG first and then trains using SVM which are completely separate. This is also not all part of one neural network for a similar reason that our model's feature extraction is separate from the training and not combined.
+
+\section{Implementation}
+
+Our model is a linear SVM trained with stochastic gradient descent, implemented using hinge loss from scikit-learn's \texttt{SGDClassifier}. A linear SVM finds the hyperplane that best separates classes in feature space; because we have four classes, the classifier uses a one-vs-rest scheme. SGD updates the weights using one sample at a time, which is cheaper per step than full gradient descent and scales well to our feature dimensionality. This model was chosen as it was easy for the team to understand, as it was discussed in lecture.
+
+We use Python with NumPy and Pandas for data handling, scikit-image or OpenCV for HOG extraction, scikit-learn for modelling, and Matplotlib and Seaborn for visualization.
+
+Three main hyperparameters were tuned for this model. regularization strength ($\alpha$), epoch number (\texttt{max\_iter}), and stopping tolerance (\texttt{tol}). \texttt{img\_size} and \texttt{pixels\_per\_cell} were also tuned. A grid search was used to determine the best combination from options of $\alpha$ = \{0.001, 0.01, 0.1\}, \texttt{max\_iter} = \{1000, 3000\}, \texttt{tol} = \{0.01, 0.001, 0.0001\}, \texttt{img\_size} = \{(96, 96), (128, 128)\} and \texttt{pixels\_per\_cell} = \{(8, 8), (16, 16)\}. Our final model uses $\alpha$ = 0.1, \texttt{max\_iter} = 1000, \texttt{tol} = 0.0001, \texttt{img\_size} = (128, 128), and \texttt{pixels\_per\_cell} = (8, 8), since this combination received the highest mean test accuracy (\~70.77\%) across the 3 seeds tested (42, 100, 999).
+
+The main difficulty the team ran into was implementing and tuning HOG parameters. HOG extraction takes a while on the dataset and these parameters will be further refined later in development when more tuning has taken place. 
+
+\section{Results and Evaluation}
+\label{sec:results}
+
+We evaluate with accuracy on the held-out test set, since the classes are balanced, and our target is accuracy near or above the 74.21\% reported by \citet{vengala2024}. Beyond overall accuracy, we use a confusion matrix and per-class precision, recall and F1 to see which stages are confused with one another, which is central to our motivation.
+\\
+\\
+\\
+As per the confusion matrix, the model was good at identifying moderate demented cases, but was less accurate at discerning between non demented and very mild demented, or between very mild and mild. This will be adressed when further tuning takes place.
+
+
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lc}
+    \hline
+    \textbf{Model} & \textbf{Test accuracy} \\
+    \hline
+    \citet{vengala2024} (SVM + SGD) & 74.21\% \\
+    Team (Prelim. HOG + linear SVM, SGD) & 70.77\% \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:results} Test accuracy compared with our baseline.}
+\end{table}
+
+\begin{figure}[t]
+	\centering
+	\includegraphics[width=\linewidth]{figures/confusion\_matrix.png}
+	\caption{Confusion matrix for team model results.}
+	\label{fig:samples}
+\end{figure}
+
+\section{Feedback and Plans}
+
+Our TA (Shreya) gave us three main pieces of feedback:
+
+\begin{itemize}
+	\item Continue to tune hyperparameters to refine model accuracy, trying bigger ranges for some hyperparamters.
+	\item Keep an eye on the fact that training accuracy is higher than test accuracy. Figure out how that can affect the model.
+	\item Look into other model options. Mentioned neural network as example and TA agreed.
+\end{itemize}
+
+Feedback received on the proposal (from Zezo) was followed by picking a model early, and using a model covered in the course. Also thanks to his advice, the team started early to avoid long waits for training. Training was often done overnight to reduce the effect of the waiting. 
+
+\section*{Team Contributions}
+
+\textbf{Harrison}
+\begin{itemize}
+    \item Wrote Dataset (3), Preprocessing (3.1), Data Exploration (3.2) sections
+    \item Hyperparameter and preprocessing tuning ; \textit{tuning.py}
+    \item Contributed to model preprocessing and tuning ; \textit{train.py}, \textit{preprocess.py}
+    \item Reviewed preliminary model 
+\end{itemize}
+
+\textbf{Aidan}
+\begin{itemize}
+    \item Wrote Introduction (1), Related Work (2), Features (4)
+    \item Contributed to model preprocessing and tuning ; \textit{train.py}, \textit{preprocess.py}
+    \item Reviewed preliminary model 
+\end{itemize}
+
+\textbf{Owen}
+\begin{itemize}
+	\item Wrote Implementation (5), Results and Evaluation (6), and Feedback and Plans (7)
+	\item Aided in LaTeX configuration and document initialization
+	\item Contributed to and reviewed preliminary model
+\end{itemize}
+
+\bibliography{custom}
+
+\end{document}
