@@ -11,3 +11,15 @@ venv/
 __pycache__/
 
 *.npz
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.dvi
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
