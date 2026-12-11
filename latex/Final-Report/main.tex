@@ -169,41 +169,35 @@ For the progress report, the grid search had fewer values, and we determined the
 
 For the final model, we added the other hyperparameter values listed above to the search, and used a split of 80\% training, 10\% validation, and 10\% testing. Our final model used the following hyperparameter values: $\alpha$ = 2.0, \texttt{max\_iter} = 1000, \texttt{tol} = $10^{-3}$, \texttt{img\_size} = $160 \times 160$, \texttt{orientations} = 9, \texttt{pixels\_per\_cell} = $(8, 8)$, \texttt{cells\_per\_block} = $(3, 3)$. This model was selected because it gave the highest mean validation accuracy across the tested seeds $(75.21\%)$.
 
-\subsection{Ablation Study}
+\subsection{Ablation}
 
-Starting from the selected configuration, we changed one setting at a time
-(Table~\ref{tab:ablation}). All runs come from the grid search, averaged over three seeds.
+Section~\ref{sec:features} (Table~\ref{tab:features}) compares the HOG feature sets. Here we hold the features fixed at the selected configuration and vary only the regularization strength $\alpha$ (Table~\ref{tab:ablation}).
+
 
 \begin{table}[h]
 \centering
 \small
-\caption{Changing one setting at a time from the selected configuration ($160\times160$ images, 9 orientations, $8\times8$ cells, $3\times3$ blocks, $\alpha = 2.0$). Mean accuracy over 3 seeds.}
+\caption{Effect of $\alpha$ on the selected feature set (26244 features).
+Mean accuracy over 3 seeds.}
 \label{tab:ablation}
-\begin{tabular}{@{}lrcc@{}}
+\begin{tabular}{@{}lcc@{}}
 \toprule
-\textbf{Setting} & \textbf{Features} & \textbf{Train} & \textbf{Val.} \\
+$\alpha$ & \textbf{Train} & \textbf{Val.} \\
 \midrule
-Selected configuration                    & 26244 & 91.92\% & \textbf{75.21\%} \\
-\texttt{img\_size}: $160 \to 128$          & 15876 & 86.55\% & 72.77\% \\
-\texttt{orientations}: $9 \to 12$          & 34992 & 94.76\% & 73.40\% \\
-\texttt{pixels\_per\_cell}: $8 \to 6$      & 46656 & 97.94\% & 74.58\% \\
-\texttt{cells\_per\_block}: $3 \to 2$      & 12996 & 88.11\% & 73.36\% \\
-\midrule
-\multicolumn{4}{@{}l}{\textit{Regularization strength $\alpha$}} \\
-\quad 0.03                         &       & 98.66\% & 72.35\% \\
-\quad 0.1                          &       & 97.85\% & 73.06\% \\
-\quad 0.3                          &       & 96.99\% & 73.74\% \\
-\quad 1.0                          &       & 94.85\% & 74.92\% \\
-\quad 1.5                          &       & 93.38\% & 75.13\% \\
-\quad \textbf{2.0} (selected)      &       & 91.92\% & \textbf{75.21\%} \\
-\quad 3.0                          &       & 89.26\% & 73.44\% \\
-\quad 5.0                          &       & 83.47\% & 70.66\% \\
-\quad 10.0                         &       & 73.90\% & 65.99\% \\
+0.03                    & 98.66\% & 72.35\% \\
+0.1                     & 97.85\% & 73.06\% \\
+0.3                     & 96.99\% & 73.74\% \\
+1.0                     & 94.85\% & 74.92\% \\
+1.5                     & 93.38\% & 75.13\% \\
+\textbf{2.0} (selected) & 91.92\% & \textbf{75.21\%} \\
+3.0                     & 89.26\% & 73.44\% \\
+5.0                     & 83.47\% & 70.66\% \\
+10.0                    & 73.90\% & 65.99\% \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Regularization has the largest effect. A small $\alpha$ overfits, while a large $\alpha$ underfits. Validation accuracy peaks at $\alpha = 2.0$. Smaller images and $2 \times 2$ blocks each cost about 2 points. Twelve orientations and $6 \times 6$ cells add features and raise training accuracy but lower validation accuracy. Differences under about 1 point are within the variation between seeds.
+A small $\alpha$ overfits: with 26244 features and only 6335 training images, the model fits the training set almost perfectly but generalizes worse. A large $\alpha$ underfits, lowering both training and validation accuracy. Validation accuracy peaks at $\alpha = 2.0$.
 
 The stopping parameters had little effect: every run converged within 400 epochs, \texttt{max\_iter} = 1000 and 3000 gave identical results, and changing \texttt{tol} moved accuracy by less than 0.5 points in our first round of tuning.
 
