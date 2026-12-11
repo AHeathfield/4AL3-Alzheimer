@@ -52,7 +52,7 @@ The dataset has two parts: 8000 original MRI scans (the 'normal' dataset) and 80
 
 The layout of the datset already has the images sorted by class, so each class has a subdirectory filled with all its images. This makes it easy to assign labels to the dataset in the preprocessing stage (based on their directory). Our TA found exact duplicate images (file exact same) in the dataset, so we removed the duplicates. The images per class without exact file duplicates is now: 1998 Non-Demented images, 1998 Very Mild Demented, 1992 Mild Demented, 1931 Moderate Demented. So the data we are using is almost balanced but not quite. In the \textit{preprocess.py} script, we assign labels to all the images, then convert them to grayscale, resize them to 160x160, extract Histrogram of Oriented Gradients (HOG) features, and save X, y, and classnames to a .npz (zipped NumPy) file. The feature matrix X is created from the HOG features of each image (X.shape=(7919,26244)), and the label vector y is has the corresponding label of each image, being 0, 1, 2, or 3, the index corresponding the the classnames array (thus y.shape=(7919)).
 
-Initially we had a 80\%/20\% training/testing split for our progress report, but we got feedback that tuning on our test set can lead to more overfitting. So, we decided to switch to a 80\%/10\%/10\% training/validating/testing split (6335/792/792 images), with a hard-coded seed=100 for reproducibility of results. The test set is split off first (with the fixed seed 100) and is never used during tuning. The remaining 90\% is split into training and validation sets using the tuning seeds 42, 100, and 999. We then ranked the configuration of parameters by their mean validation accuracy across the three seeds.
+Initially we had a 80\%/20\% training/testing split for our progress report, but we got feedback that tuning on our test set can lead to more overfitting. So, we decided to switch to a 80\%/10\%/10\% training/validating/testing split (6335/792/792 images), with a hard-coded seed=100 for reproducibility of results. The test set is split off first (with the fixed seed 100) and is never used during tuning. The remaining 90\% is split into training and validation sets using the tuning seeds 42, 100, and 999. We then ranked the configuration of parameters by their mean validation accuracy across the three seeds. The final configuration is then trained once with each seed and evaluated on the fixed test set, and we report the mean and standard deviation of the three test accuracies.
 
 We decided to grayscale the images in order to optimize compute. Since we're dealing with MRI images, which show structural features and anomalies, colour values do not add significant value. Thus, by ignoring the colour channels (converting to grayscale), we handle smaller image files and less complexity, improving computation time. We decided to resize the images to 160x160 in order to have a standardized fixed size between all the data, which is important for feature analysis. The original data varies in exact dimensions, but lives around the 200x200 range, so little data is lost in resizing to 160x160. Through hyperparameter and preprocessing parameter tuning, we found in our progress report that 128x128 provided better results on average than 96x96, but after more tuning we found that 160x160 provided the best results on average.
 
@@ -73,9 +73,49 @@ It is important to consider that the samples are all slices of MRI scans, so do 
 	\label{fig:samples}
 \end{figure}
 
-\section{Features}
+\section{Features and Inputs}
+\label{sec:features}
 
-As mentioned in Section~3.1, we extract HOG features from each image using scikit-image's \texttt{hog} with 9 orientations, 8x8 pixels per cell and 2x2 cells per block on 128x128 images. Because we find that using pixelspercell (8,8) is better than (16,16) we extract a total of 8100 features rather than 1764 features. We use feature engineering since our process converts images to grayscale, resizes them, and then uses HOG to turn the pixel data of the adjusted image to 8100 features describing edge directions. Knowing the edge directions is important because AD shows up as changes in the brain structure such as shrinking tissues and the edge directions are a way to describe the structure. The model does not use feature selection since it uses all 8100 features. It is also not learning embeddings because the features do not change during learning since it extracts features through HOG first and then trains using SVM which are completely separate. This is also not all part of one neural network for a similar reason that our model's feature extraction is separate from the training and not combined.
+\subsection{Model inputs}
+Each input is one image from the no duplicate dataset (7919 images and grayscaled). We use only the original scans and not the synthesized images from the author, since they found it did not help. Each image is resized to 160x160 and converted into a Histogram of Oriented Gradients (HOG) descriptor using scikit-image's \texttt{hog} with 9 orientation bins, 8x8 pixels per cell, and 3x3 cells per block. This gives a 20x20 grid of cells and 18x18 overlapping blocks of 9 cells with 9 bins each, so every image becomes a vector of 26244 features. Finally, the features are standardized using scikit-learn's \texttt{StandardScaler}, fit on the training set only so that no information from the validation or test sets gets into training.
+
+\subsection{Feature engineering, feature selection, embeddings and augmentation}
+We use feature engineering since our process converts images to grayscale, resizes them, and then uses HOG to turn the pixel data of the adjusted image to 26244 features describing edge directions. Knowing the edge directions is important because AD shows up as changes in the brain structure such as shrinking tissues and the edge directions are a way to describe the structure. The model does not use feature selection since it uses all 26244 features. It is also not learning embeddings because the features do not change during learning since it extracts features through HOG first and then trains using SVM which are completely separate. This is also not all part of one neural network for a similar reason that our model's feature extraction is separate from the training and not combined. Our baseline also uses HOG \citep{vengala2024}, which makes it easier to compare results.
+
+
+\subsection{Varying the features}
+We varied our features by testing different combinations of parameters. We built 16 feature sets from every combination of image size (128x128, 160x160), orientations (9, 12), pixels per cell (6x6, 8x8) and cells per block (2x2, 3x3), ranging from 8100 to 62208 features. On top of this each feature set was tested with 9 differenet values of the regularization strength $\alpha$ ranging between 0.03 to 10, and was evaluated on the validation set over three train/validation splits (seeds 42, 100, 999). Table~\ref{tab:features} shows the best $\alpha$ for each feature set. Our progress report features (128x128, 2x2 blocks, 8100 features) ranked last at 72.5\%, while the final features reached 75.2\%.
+
+\begin{table*}[t]
+  \centering
+  \small
+  \begin{tabular}{ccccrcc}
+    \hline
+    \textbf{Image size} & \textbf{Orient.} & \textbf{Pixels/cell} & \textbf{Cells/block} & \textbf{\# Features} & \textbf{Best $\alpha$} & \textbf{Mean val. acc.} \\
+    \hline
+    $160\times160$ & 9  & $8\times8$ & $3\times3$ & 26244 & 2.0 & \textbf{75.2\%} \\
+    $160\times160$ & 12 & $6\times6$ & $3\times3$ & 62208 & 3.0 & 75.1\% \\
+    $160\times160$ & 9  & $6\times6$ & $3\times3$ & 46656 & 3.0 & 74.7\% \\
+    $160\times160$ & 12 & $6\times6$ & $2\times2$ & 30000 & 2.0 & 74.3\% \\
+    $128\times128$ & 9  & $6\times6$ & $3\times3$ & 29241 & 1.5 & 74.2\% \\
+    $128\times128$ & 12 & $8\times8$ & $3\times3$ & 21168 & 1.0 & 74.2\% \\
+    $160\times160$ & 9  & $6\times6$ & $2\times2$ & 22500 & 2.0 & 74.1\% \\
+    $128\times128$ & 9  & $8\times8$ & $3\times3$ & 15876 & 1.5 & 74.1\% \\
+    $160\times160$ & 9  & $8\times8$ & $2\times2$ & 12996 & 1.0 & 73.9\% \\
+    $160\times160$ & 12 & $8\times8$ & $3\times3$ & 34992 & 1.5 & 73.8\% \\
+    $160\times160$ & 12 & $8\times8$ & $2\times2$ & 17328 & 2.0 & 73.6\% \\
+    $128\times128$ & 9  & $6\times6$ & $2\times2$ & 14400 & 1.0 & 73.4\% \\
+    $128\times128$ & 12 & $6\times6$ & $3\times3$ & 38988 & 1.5 & 73.3\% \\
+    $128\times128$ & 12 & $6\times6$ & $2\times2$ & 19200 & 1.5 & 72.7\% \\
+    $128\times128$ & 12 & $8\times8$ & $2\times2$ & 10800 & 0.1 & 72.7\% \\
+    $128\times128$ & 9  & $8\times8$ & $2\times2$ & 8100  & 0.1 & 72.5\% \\
+    \hline
+  \end{tabular}
+  \caption{\label{tab:features} Mean validation accuracy (across the 3 seeds) for each HOG feature set, using the best $\alpha$ for that set. The last row is the feature set from our progress report.}
+\end{table*}
+
+More features does not automatically mean better. The 62208 feature set scored about the same as our final set (75.1\% vs.\ 75.2\%) but fit the training data more closely (97.9\% vs.\ 91.9\% training accuracy). The training accuracy increasing is bad since it means that the model is more overfitted on the data which shows that more features doesn't mean better validation accuracy. We also found that the feature set and regularization interact: the 8100 feature set worked best with $\alpha=0.1$, while the larger feature sets needed $\alpha$ between 1.0 and 3.0. For our final features, validation accuracy rose from 72.3\% at $\alpha=0.03$ to 75.2\% at $\alpha=2.0$ and then fell to 66.0\% at $\alpha=10$, as the model went from overfitting to underfitting.
+
 
 \section{Implementation}
 
