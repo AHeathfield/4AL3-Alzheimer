@@ -13,6 +13,10 @@
 \usepackage{inconsolata}
 \usepackage{graphicx}
 
+% For table of hyperparemeters
+\usepackage{booktabs}
+\usepackage{tabularx}
+
 % Helper for highlighting things you still need to fill in (search for TODO before submitting)
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
@@ -79,13 +83,92 @@ As mentioned in Section~3.1, we extract HOG features from each image using sciki
 
 \section{Implementation}
 
-Our model is a linear SVM trained with stochastic gradient descent, implemented using hinge loss from scikit-learn's \texttt{SGDClassifier}. A linear SVM finds the hyperplane that best separates classes in feature space; because we have four classes, the classifier uses a one-vs-rest scheme. SGD updates the weights using one sample at a time, which is cheaper per step than full gradient descent and scales well to our feature dimensionality. This model was chosen as it was easy for the team to understand, as it was discussed in lecture.
+Our model is a linear SVM trained with stochastic gradient descent, implemented using hinge loss from scikit-learn's \texttt{SGDClassifier}. A linear SVM finds the hyperplane that best separates classes in feature space; because we have four classes, the classifier uses a one-vs-rest scheme. SGD updates the weights using one sample at a time, which is cheaper per step than full gradient descent and scales well to our feature dimensionality. This model was chosen as it was easy for the team to understand, since it was discussed in lecture.
 
-We use Python with NumPy and Pandas for data handling, scikit-image or OpenCV for HOG extraction, scikit-learn for modelling, and Matplotlib and Seaborn for visualization.
+Each one-vs-rest classifier minimizes the regularized hinge loss
+\begin{equation}
+\min_{\mathbf{w},b}\; \frac{1}{n}\sum_{i=1}^{n} \max\!\left(0,\, 1 - y_i(\mathbf{w}^\top\mathbf{x}_i + b)\right) + \frac{\alpha}{2}\|\mathbf{w}\|_2^2,
+\end{equation}
+where $y_i \in \{-1, +1\}$ and $\alpha$ controls the strength of the L2 penalty.
+The hinge loss is zero for points classified correctly outside the margin and grows
+linearly otherwise. We use scikit-learn's default \texttt{optimal} learning-rate
+schedule, which decays as $1/(\alpha(t + t_0))$. Before training, every feature is
+standardized to zero mean and unit variance, using statistics from the training set only.
 
-Three main hyperparameters were tuned for this model. regularization strength ($\alpha$), epoch number (\texttt{max\_iter}), and stopping tolerance (\texttt{tol}). \texttt{img\_size} and \texttt{pixels\_per\_cell} were also tuned. A grid search was used to determine the best combination from options of $\alpha$ = \{0.001, 0.01, 0.1\}, \texttt{max\_iter} = \{1000, 3000\}, \texttt{tol} = \{0.01, 0.001, 0.0001\}, \texttt{img\_size} = \{(96, 96), (128, 128)\} and \texttt{pixels\_per\_cell} = \{(8, 8), (16, 16)\}. Our final model uses $\alpha$ = 0.1, \texttt{max\_iter} = 1000, \texttt{tol} = 0.0001, \texttt{img\_size} = (128, 128), and \texttt{pixels\_per\_cell} = (8, 8), since this combination received the highest mean test accuracy (\~70.77\%) across the 3 seeds tested (42, 100, 999).
+We use Python with NumPy for data handling, scikit-image for HOG extraction, scikit-learn for modelling, and Matplotlib and Seaborn for visualization.
 
-The main difficulty the team ran into was implementing and tuning HOG parameters. HOG extraction takes a while on the dataset and these parameters will be further refined later in development when more tuning has taken place. 
+As a simple baseline for our data, since the four classes in our dataset are near equal in size, we can expect that always predicting the same class will give approximately $25\%$ accuracy. A majority-class baseline, which always predicts the largest class, reaches about 25.2\% accuracy.
+
+Three main hyperparameters were tuned for this model: regularization strength ($\alpha$), epoch number (\texttt{max\_iter}), and stopping tolerance (\texttt{tol}). The training data are shuffled at the start of each epoch, and training stops early when the training loss fails to improve by more than \texttt{tol} for 5 consecutive epochs, or when \texttt{max\_iter} epochs are reached. The HOG parameters, \texttt{img\_size},  \texttt{orientations}, \texttt{pixels\_per\_cell}, and \texttt{cells\_per\_block} were also tuned. A grid search was used to determine the best combination of hyperparameters (averaged over 3 seeds):
+
+\begin{table}[h]
+\centering
+\caption{All hyperparameter values searched}
+\label{tab:param-grid}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Parameter} & \textbf{Values searched} \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Model hyperparameters}} \\
+\quad $\alpha$				& 0.001, 0.01, 0.03, 0.1, 0.3, 1.0, 1.5, 2.0, 3.0, 5.0, 10.0 \\
+\quad \texttt{max\_iter}			& 1000, 3000 \\
+\quad \texttt{tol}				& $10^{-4}$, $10^{-3}$, $10^{-2}$ \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{HOG preprocessing}} \\
+\quad \texttt{img\_size}			& $96 \times  96$, $128 \times 128$, $160 \times 160$ \\
+\quad \texttt{orientations}		& 9, 12 \\
+\quad \texttt{pixels\_per\_cell}		& $(6, 6)$, $(8, 8)$, $(16, 16)$ \\
+\quad \texttt{cells\_per\_block}	& $(2, 2)$, $(3, 3)$ \\
+\midrule
+\quad Seeds					& 42, 100, 999 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+For the progress report, the grid search had fewer values, and we determined the best combination from options of $\alpha$ = \{0.001, 0.01, 0.1\}, \texttt{max\_iter} = \{1000, 3000\}, \texttt{tol} = \{0.01, 0.001, 0.0001\}, \texttt{img\_size} = \{(96, 96), (128, 128)\} and \texttt{pixels\_per\_cell} = \{(8, 8), (16, 16)\}. This resulted in our model using $\alpha$ = 0.1, \texttt{max\_iter} = 1000, \texttt{tol} = 0.001, \texttt{img\_size} = (128, 128), and \texttt{pixels\_per\_cell} = (8, 8), since this combination received the highest mean validation accuracy (70.77\%) across the 3 seeds tested (42, 100, 999). For this model, we used a split of 80\% training and 20\% validation.
+
+For the final model, we added the other hyperparameter values listed above to the search, and used a split of 80\% training, 10\% validation, and 10\% testing. Our final model used the following hyperparameter values: $\alpha$ = 2.0, \texttt{max\_iter} = 1000, \texttt{tol} = $10^{-3}$, \texttt{img\_size} = $160 \times 160$, \texttt{orientations} = 9, \texttt{pixels\_per\_cell} = $(8, 8)$, \texttt{cells\_per\_block} = $(3, 3)$. This model was selected because it gave the highest mean validation accuracy across the tested seeds $(75.21\%)$.
+
+\subsection{Ablation Study}
+
+Starting from the selected configuration, we changed one setting at a time
+(Table~\ref{tab:ablation}). All runs come from the grid search, averaged over three seeds.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Changing one setting at a time from the selected configuration ($160\times160$ images, 9 orientations, $8\times8$ cells, $3\times3$ blocks, $\alpha = 2.0$). Mean accuracy over 3 seeds.}
+\label{tab:ablation}
+\begin{tabular}{@{}lrcc@{}}
+\toprule
+\textbf{Setting} & \textbf{Features} & \textbf{Train} & \textbf{Val.} \\
+\midrule
+Selected configuration                    & 26244 & 91.92\% & \textbf{75.21\%} \\
+\texttt{img\_size}: $160 \to 128$          & 15876 & 86.55\% & 72.77\% \\
+\texttt{orientations}: $9 \to 12$          & 34992 & 94.76\% & 73.40\% \\
+\texttt{pixels\_per\_cell}: $8 \to 6$      & 46656 & 97.94\% & 74.58\% \\
+\texttt{cells\_per\_block}: $3 \to 2$      & 12996 & 88.11\% & 73.36\% \\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Regularization strength $\alpha$}} \\
+\quad 0.03                         &       & 98.66\% & 72.35\% \\
+\quad 0.1                          &       & 97.85\% & 73.06\% \\
+\quad 0.3                          &       & 96.99\% & 73.74\% \\
+\quad 1.0                          &       & 94.85\% & 74.92\% \\
+\quad 1.5                          &       & 93.38\% & 75.13\% \\
+\quad \textbf{2.0} (selected)      &       & 91.92\% & \textbf{75.21\%} \\
+\quad 3.0                          &       & 89.26\% & 73.44\% \\
+\quad 5.0                          &       & 83.47\% & 70.66\% \\
+\quad 10.0                         &       & 73.90\% & 65.99\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Regularization has the largest effect. A small $\alpha$ overfits, while a large $\alpha$ underfits. Validation accuracy peaks at $\alpha = 2.0$. Smaller images and $2 \times 2$ blocks each cost about 2 points. Twelve orientations and $6 \times 6$ cells add features and raise training accuracy but lower validation accuracy. Differences under about 1 point are within the variation between seeds.
+
+The stopping parameters had little effect: every run converged within 400 epochs, \texttt{max\_iter} = 1000 and 3000 gave identical results, and changing \texttt{tol} moved accuracy by less than 0.5 points in our first round of tuning.
+
+
+
 
 \section{Results and Evaluation}
 \label{sec:results}
