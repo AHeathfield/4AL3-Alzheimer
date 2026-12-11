@@ -42,6 +42,7 @@ TEST_SEED = 42
 #    converge within 1000 epochs and is slow, so the range is moved up
 #  - max_iter 3000 and tol 1e-2/1e-4 never beat max_iter 1000, tol 1e-3
 #  - img_size (96, 96) and pixels_per_cell (16, 16) were always worse
+# note: parameters that are listed in report but not here were removed because they were always worse
 PARAM_GRID = {
     # hyperparameters
     "seed": [42, 999, 100],
