@@ -310,7 +310,59 @@ We did not try a neural network, though we mentioned it as a potential explorati
 
 
 \section{Error Analysis}
-\label{sec:error}
+
+We examined errors using the pooled confusion matrix (Figure~\ref{fig:confusion}), per-seed results (Table~\ref{tab:seeds}), and a nearest-neighbour comparison between test and training images.
+
+Moderate Demented is recognized almost perfectly (95.5\% recall), likely because its tissue loss is the most visible (Figure ~\ref{fig:samples}). Very Mild Demented is the weakest class: only 51.5\% are correct, with 24.3\% predicted as Non-Demented and 21.3\% as Mild. As a stage between two others, and with early symptoms overlapping with normal ageing, it resembles both of its neighbours.
+
+Of the 678 pooleed errors, 73.2\% are between adjaceent stages, so the model roughly learns the ordering of the stages. The rest skip a stage. For example, 13.7\% of Non-Demented scans are predicted as Mild, the most serious type of error. The boundary between the middle stages is unstable -- overall accuracy barely changes between seds, but Very Mild and Mild recall trade off against each other depending on the training split (Table~\ref{tab:seeds}).
+
+\begin{table}[h]
+\centering
+\small
+\caption{Test recall per class for each training seed.}
+\label{tab:seeds}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Class} & \textbf{Seed 42} & \textbf{Seed 100} & \textbf{Seed 999} \\
+\midrule
+Non-Demented       & 64.5\% & 71.0\% & 73.0\% \\
+Very Mild Demented & 41.0\% & 54.5\% & 59.0\% \\
+Mild Demented      & 82.9\% & 68.3\% & 59.3\% \\
+Moderate Demented  & 96.9\% & 94.8\% & 94.8\% \\
+\midrule
+Overall accuracy   & 71.09\% & 71.97\% & 71.34\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Nearest-neighbour (1-NN) comparison on the seed-42 split. Distance is the
+median Euclidean distance in HOG feature space from each test image to its closest
+training image. Recall columns compare labelling each test image with its nearest
+training image's class (1-NN) against our SVM.}
+\label{tab:nn}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Class} & \textbf{Distance} & \textbf{1-NN} & \textbf{SVM} \\
+\midrule
+Non-Demented       & 11.26 & 68.0\% & 64.5\% \\
+Very Mild Demented & 10.96 & 68.0\% & 41.0\% \\
+Mild Demented      & 8.07  & 76.9\% & 82.9\% \\
+Moderate Demented  & 9.40  & 93.3\% & 96.9\% \\
+\midrule
+Overall accuracy   &       & 76.4\% & 71.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+From our Nearest-neighbour comparison, no test image had a nearly-identical training image in HOG feature space. The smallest distance was 2.0, and the median was 10.6. We found that labelling each test image with its closest training image's class scores 76.4\%, above our SVM's 71.1\% on the same
+split, almost entirely because of Very Mild Demented (68.0\% vs.\ 41.0\%; Table~\ref{tab:nn}). Similar Very Mild scans exist in training, but a single linear boundary cannot separate them from neighbouring stages. Slices from the same patient appearing in both splits may also contribute, which we cannot check without patient IDs.
+
+With patient IDs, splitting by patient would give a more accurate estimate on new patients. Since most of our errors are between adjacent stages, and ordinal modeel could reduce errors that skip a stage. Features from regions affected early by AD, or a non-linear model such as a CNN \citep{bcmcnn2023}, could help separate Very Mild from its neighbours.
+
 
 \section*{Team Contributions}
 
