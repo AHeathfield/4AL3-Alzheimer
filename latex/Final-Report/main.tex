@@ -20,7 +20,7 @@
 % Helper for highlighting things you still need to fill in (search for TODO before submitting)
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 
-\title{Group 100 Progress Report:\\Alzheimer's Disease Detection and Severity Prediction from MRI Scans}
+\title{Group 100 Final Report:\\Alzheimer's Disease Detection and Severity Prediction from MRI Scans}
 
 \author{Harrison Johns, Aidan Heathfield, Owen Johnson \\
   \texttt{\{johnsh32,heathfia,johnso9\}@mcmaster.ca} }
@@ -56,7 +56,7 @@ The dataset has two parts: 8000 original MRI scans (the 'normal' dataset) and 80
 
 The layout of the datset already has the images sorted by class, so each class has a subdirectory filled with all its images. This makes it easy to assign labels to the dataset in the preprocessing stage (based on their directory). Our TA found exact duplicate images (file exact same) in the dataset, so we removed the duplicates. The images per class without exact file duplicates is now: 1998 Non-Demented images, 1998 Very Mild Demented, 1992 Mild Demented, 1931 Moderate Demented. So the data we are using is almost balanced but not quite. In the \textit{preprocess.py} script, we assign labels to all the images, then convert them to grayscale, resize them to 160x160, extract Histrogram of Oriented Gradients (HOG) features, and save X, y, and classnames to a .npz (zipped NumPy) file. The feature matrix X is created from the HOG features of each image (X.shape=(7919,26244)), and the label vector y is has the corresponding label of each image, being 0, 1, 2, or 3, the index corresponding the the classnames array (thus y.shape=(7919)).
 
-Initially we had a 80\%/20\% training/testing split for our progress report, but we got feedback that tuning on our test set can lead to more overfitting. So, we decided to switch to a 80\%/10\%/10\% training/validating/testing split (6335/792/792 images), with a hard-coded seed=100 for reproducibility of results. The test set is split off first (with the fixed seed 100) and is never used during tuning. The remaining 90\% is split into training and validation sets using the tuning seeds 42, 100, and 999. We then ranked the configuration of parameters by their mean validation accuracy across the three seeds. The final configuration is then trained once with each seed and evaluated on the fixed test set, and we report the mean and standard deviation of the three test accuracies.
+Initially we had a 80\%/20\% training/testing split for our progress report, but we got feedback that tuning on our test set can lead to more overfitting. So, we decided to switch to a 80\%/10\%/10\% training/validating/testing split (6335/792/792 images), with a hard-coded seed=42 for reproducibility of results. The test set is split off first (with the fixed seed 42) and is never used during tuning. The remaining 90\% is split into training and validation sets using the tuning seeds 42, 100, and 999. We then ranked the configuration of parameters by their mean validation accuracy across the three seeds. The final configuration is then trained once with each seed and evaluated on the fixed test set, and we report the mean and standard deviation of the three test accuracies.
 
 We decided to grayscale the images in order to optimize compute. Since we're dealing with MRI images, which show structural features and anomalies, colour values do not add significant value. Thus, by ignoring the colour channels (converting to grayscale), we handle smaller image files and less complexity, improving computation time. We decided to resize the images to 160x160 in order to have a standardized fixed size between all the data, which is important for feature analysis. The original data varies in exact dimensions, but lives around the 200x200 range, so little data is lost in resizing to 160x160. Through hyperparameter and preprocessing parameter tuning, we found in our progress report that 128x128 provided better results on average than 96x96, but after more tuning we found that 160x160 provided the best results on average.
 
@@ -202,38 +202,101 @@ A small $\alpha$ overfits: with 26244 features and only 6335 training images, th
 The stopping parameters had little effect: every run converged within 400 epochs, \texttt{max\_iter} = 1000 and 3000 gave identical results, and changing \texttt{tol} moved accuracy by less than 0.5 points in our first round of tuning.
 
 
-
-
-\section{Results and Evaluation}
+\section{Evaluation}
 \label{sec:results}
 
-We evaluate with accuracy on the held-out test set, since the classes are balanced, and our target is accuracy near or above the 74.21\% reported by \citet{vengala2024}. Beyond overall accuracy, we use a confusion matrix and per-class precision, recall and F1 to see which stages are confused with one another, which is central to our motivation.
-\\
-\\
-\\
-As per the confusion matrix, the model was good at identifying moderate demented cases, but was less accurate at discerning between non demented and very mild demented, or between very mild and mild. This will be adressed when further tuning takes place.
+\subsection{Evaluation Strategy}
 
-
+We split the 7919 images into 80\% training, 10\% validation, and 10\% testing, stratified by class so each split retains the class balance (Table~\ref{tab:splits}). The test set is split off first with a fixed seed and is never used during tuning. The remaining images are split into training and validation sets three times (seeds 42, 100, and 999), and every configuration is ranked by its mean validation accuracy across the three splits. We used repeated splits rather than $k$-fold cross-validation because each grid search already required 432 training runs. The selected configuration is then trained once per seed and evaluated on the test set.
 
 \begin{table}[h]
-  \centering
-  \begin{tabular}{lc}
-    \hline
-    \textbf{Model} & \textbf{Test accuracy} \\
-    \hline
-    \citet{vengala2024} (SVM + SGD) & 74.21\% \\
-    Team (Prelim. HOG + linear SVM, SGD) & 70.77\% \\
-    \hline
-  \end{tabular}
-  \caption{\label{tab:results} Test accuracy compared with our baseline.}
+\centering
+\small
+\caption{Number of images per class in each split.}
+\label{tab:splits}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Class} & \textbf{Train} & \textbf{Val.} & \textbf{Test} \\
+\midrule
+Non-Demented       & 1598 & 200 & 200 \\
+Very Mild Demented & 1598 & 200 & 200 \\
+Mild Demented      & 1594 & 199 & 199 \\
+Moderate Demented  & 1545 & 193 & 193 \\
+\midrule
+Total              & 6335 & 792 & 792 \\
+\bottomrule
+\end{tabular}
 \end{table}
+
+\subsection{Metrics}
+
+\textbf{Validation accuracy} was used only for model selection. Every configuration in the grid search was trained on each of the three training/validation splits, and we chose the configuration with the highest mean validation accuracy. Averaging over the splits makes the choice less dependent on which images happend to land in the validation set. The standard deviation across splits was 1 to 2 points.
+
+\textbf{Test accuracy} is our main measure of the final performance, since the classes are nearly balanced. The test set was used only for the final evaluation, after the configuration was chosen.
+
+\textbf{Per-class precision, recall, and F1}, together with a confusion matrix (Figure~\ref{fig:confusion}), show which stages the model handles well and which it confuses. These matter for our task, as a model can reach a reasonable overall accuracy while missing most cases of one stage, and early-stage cases are the most useful to detect in real application.
+
+In our progress report we reported accuracy on the same 20\% split we used for tuning, which made that number optimistic. Accuracy alone was also not enough, and our per-class results show that recall for Very Mild Demented is far below the other classes, which overall accuracy does not reveal.
 
 \begin{figure}[t]
 	\centering
-	\includegraphics[width=\linewidth]{figures/confusion\_matrix.png}
-	\caption{Confusion matrix for team model results.}
-	\label{fig:samples}
+	\includegraphics[width=\linewidth]{figures/confusion\_matrix\_final.png}
+	\caption{Test-set confusion matrix pooled over three training seeds. Each cell is the percentage of a true class predicted as each class.}
+	\label{fig:confusion}
 \end{figure}
+
+\subsection{Results}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Test accuracy. Our model is averaged over three training seeds.}
+\label{tab:results}
+\begin{tabular}{@{}lc@{}}
+\toprule
+\textbf{Model} & \textbf{Test accuracy} \\
+\midrule
+Majority-class baseline                     & 25.3\% \\
+Progress report model (HOG + linear SVM)    & 70.77\%$^\dagger$ \\
+Final model (HOG + linear SVM)              & \textbf{71.46\%} $\pm$ 0.37 \\
+\citet{vengala2024}                         & 74.21\%$^\ddagger$ \\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}
+\footnotesize{$^\dagger$Measured on the 20\% split also used for tuning. $^\ddagger$Reported on their own 75/25 split.}
+\end{table}
+
+\begin{table}[h]
+\centering
+\small
+\caption{Per-class test results, averaged over three seeds.}
+\label{tab:perclass}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Non-Demented       & 0.667 & 0.695 & 0.679 \\
+Very Mild Demented & 0.619 & 0.515 & 0.556 \\
+Mild Demented      & 0.673 & 0.702 & 0.677 \\
+Moderate Demented  & 0.918 & 0.955 & 0.936 \\
+\midrule
+Macro average      & 0.719 & 0.717 & 0.712 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our final model reaches 71.46\% test accuracy, far above the 25.3\% majority baseline. This is below its mean validation accuracy (75.21\%). Choosing the best of the many configurations on the validation set makes the validation score slightly optimistic. The small standard deviation (0.37 points) shows that results are stable across training runs, but it does not include uncertainty from the choice of test images, since the test set is fixed. Treating each test prediction as a correct-or-incorrect trial, the 95\% margin of error on an accuracy $p$ measured on $n$ images is $1.96\sqrt{p(1-p)/n}$, or about $\pm$3.1 points for $n = 792$, $p = 0.7146$. Our result is therefore not clearly different from the 74.21\% reported by \citet{vengala2024}, which also used a different split.
+
+Performance varies sharply by class (Table~\ref{tab:perclass}, Figure~\ref{fig:confusion}). Moderate Demented is recognized in 95.5\% of cases, while only 51.5\% of Very Mild Demented scans are classified correctly -- nearly a quarter are predicted as Non-Demented, and a fifth as Mild Demented. We examine these errors in Section~\ref{sec:error}.
+
+
+\section{Progress}
+\label{sec:progress}
+
+
+\section{Error Analysis}
+\label{sec:error}
 
 \section{Feedback and Plans}
 
