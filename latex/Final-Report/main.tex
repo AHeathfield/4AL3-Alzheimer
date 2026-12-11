@@ -118,7 +118,7 @@ We varied our features by testing different combinations of parameters. We built
   \caption{\label{tab:features} Mean validation accuracy (across the 3 seeds) for each HOG feature set, using the best $\alpha$ for that set. The last row is the feature set from our progress report.}
 \end{table*}
 
-More features does not automatically mean better. The 62208 feature set scored about the same as our final set (75.1\% vs.\ 75.2\%) but fit the training data more closely (97.9\% vs.\ 91.9\% training accuracy). The training accuracy increasing is bad since it means that the model is more overfitted on the data which shows that more features doesn't mean better validation accuracy. We also found that the feature set and regularization interact: the 8100 feature set worked best with $\alpha=0.1$, while the larger feature sets needed $\alpha$ between 1.0 and 3.0. For our final features, validation accuracy rose from 72.3\% at $\alpha=0.03$ to 75.2\% at $\alpha=2.0$ and then fell to 66.0\% at $\alpha=10$, as the model went from overfitting to underfitting.
+More features does not automatically mean better. The 62208 feature set scored about the same as our final set (75.1\% vs.\ 75.2\%) but fit the training data more closely (97.9\% vs.\ 91.9\% training accuracy). The training accuracy increasing is bad since it means that the model is more overfitted on the data which shows that more features doesn't mean better validation accuracy.
 
 
 \section{Implementation}
