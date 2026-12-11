@@ -137,7 +137,7 @@ standardized to zero mean and unit variance, using statistics from the training 
 
 We use Python with NumPy for data handling, scikit-image for HOG extraction, scikit-learn for modelling, and Matplotlib and Seaborn for visualization.
 
-As a simple baseline for our data, since the four classes in our dataset are near equal in size, we can expect that always predicting the same class will give approximately $25\%$ accuracy. A majority-class baseline, which always predicts the largest class, reaches about 25.2\% accuracy.
+As a simple baseline for our data, since the four classes in our dataset are near equal in size, we can expect that always predicting the same class will give approximately $25\%$ accuracy. A majority-class baseline, which always predicts the largest class, reaches about 25.3\% accuracy.
 
 Three main hyperparameters were tuned for this model: regularization strength ($\alpha$), epoch number (\texttt{max\_iter}), and stopping tolerance (\texttt{tol}). The training data are shuffled at the start of each epoch, and training stops early when the training loss fails to improve by more than \texttt{tol} for 5 consecutive epochs, or when \texttt{max\_iter} epochs are reached. The HOG parameters, \texttt{img\_size},  \texttt{orientations}, \texttt{pixels\_per\_cell}, and \texttt{cells\_per\_block} were also tuned. A grid search was used to determine the best combination of hyperparameters (averaged over 3 seeds):
 
@@ -294,21 +294,23 @@ Performance varies sharply by class (Table~\ref{tab:perclass}, Figure~\ref{fig:c
 \section{Progress}
 \label{sec:progress}
 
+Our plan after the progress report was based on the TA feedback to our progress report draft, and the marked report feedback. We addressed most of the feedback.
+
+\textbf{Model selection and evaluation.} Our progress report chose hyperparameters using test accuracy. We now selected our models by mean  validation accuracy over three training/validation splits, and score only the final model on a separate, fixed test set (Section~\ref{sec:results}).
+
+\textbf{Duplicate images.} The TA pointed out that 19 test images had identical copies in the training set. We removed all exact duplicates from the dataset (81 files), so now no identical images will be found in any splits. The feedback also suggested keeping all MRI slices from one patient in the same split, however unfortunately our dataset does not include patient IDs, so we could not implement this. As a partial check, we compared each test image with its closest training image in HOG feature space, and no test image had a near-identical match in training. However, slices from the same patient may still appear in both splits. Further discussed in Section~\ref{sec:error}.
+
+\textbf{Overfitting.} The progress-report model reached about 93\% training accuracy but only 71\% on the non-training data. As suggested, we tried stronger regularization in our model. Raising $\alpha$ from 0.1 to 2.0 improved validation accuracy and narrowed the gap between training and validation accuracy from about 22 to 17 points (Table~\ref{tab:ablation}). Larger values of $\alpha$ continued to narrow the gap but lowered validation accuracy, so some gap still remains in our final model to preserve the validation accuracy.
+
+\textbf{Wider tuning.} We expanded the search from 3 to 11 values of $\alpha$ and from 2 to 16 HOG feature sets (Section~\ref{sec:features}). Our final feature set raised mean  validation accuracy from 72.5\% to 75.2\% compared with out progress-report features, measured on the same splits.
+
+\textbf{Baseline and consistency.} We added a majority-class baseline (25.3\%), and corrected the stopping tolerance in our report to matchour code ($10^{-3}$).
+
+We did not try a neural network, though we mentioned it as a potential exploration in the progress report. Unforunately due to time constraints we did not feel it was feasible for us to explore this option. This is still a promising prospect for future work, since \citet{bcmcnn2023} found deep models outperformed SVMs on brain MRI.
+
 
 \section{Error Analysis}
 \label{sec:error}
-
-\section{Feedback and Plans}
-
-Our TA (Shreya) gave us three main pieces of feedback:
-
-\begin{itemize}
-	\item Continue to tune hyperparameters to refine model accuracy, trying bigger ranges for some hyperparamters.
-	\item Keep an eye on the fact that training accuracy is higher than test accuracy. Figure out how that can affect the model.
-	\item Look into other model options. Mentioned neural network as example and TA agreed.
-\end{itemize}
-
-Feedback received on the proposal (from Zezo) was followed by picking a model early, and using a model covered in the course. Also thanks to his advice, the team started early to avoid long waits for training. Training was often done overnight to reduce the effect of the waiting. 
 
 \section*{Team Contributions}
 
